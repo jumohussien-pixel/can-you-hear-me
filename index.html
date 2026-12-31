@@ -20,6 +20,40 @@
       font-size: 32px;
       font-weight: bold;
     }
+    #wave {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      height: 80px;
+      margin: 20px 0;
+    }
+    #wave span {
+      width: 10px;
+      height: 20px;
+      background-color: darkblue;
+      border-radius: 5px;
+    }
+    #wave.playing span {
+      animation: waveMove 0.8s infinite ease-in-out;
+    }
+    #wave span:nth-child(2) { animation-delay: 0.1s; }
+    #wave span:nth-child(3) { animation-delay: 0.2s; }
+    #wave span:nth-child(4) { animation-delay: 0.3s; }
+    #wave span:nth-child(5) { animation-delay: 0.4s; }
+    #wave span:nth-child(6) { animation-delay: 0.5s; }
+    #wave span:nth-child(7) { animation-delay: 0.6s; }
+    #wave span:nth-child(8) { animation-delay: 0.7s; }
+    #wave span:nth-child(9) { animation-delay: 0.8s; }
+    #wave span:nth-child(10) { animation-delay: 0.9s; }
+    @keyframes waveMove {
+      0%, 100% { height: 20px; }
+      50% { height: 70px; }
+    }
+    #liveCaption {
+      font-size: 28px;
+      font-weight: bold;
+      min-height: 40px;
+    }
   </style>
 </head>
 <body>
@@ -52,6 +86,16 @@
   <p>Some people cannot speak. They type, and the phone speaks for them. Try it:</p>
   <input type="text" id="myWords" placeholder="Type something here">
   <button onclick="speakWords()">Speak</button>
+
+  <h2>Scene 6: Hear With Your Eyes</h2>
+  <p>Press play. Watch the sound wave, and read the words as they come.</p>
+  <button onclick="playCaptions()">Play</button>
+  <div id="wave">
+    <span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span>
+  </div>
+  <p id="liveCaption"></p>
+  <p>This is what live captions do: they turn a voice into words, at the same moment, so nobody is left out of the conversation.</p>
 
   <script>
     function point() {
@@ -90,6 +134,24 @@
       let words = document.getElementById("myWords").value;
       let voice = new SpeechSynthesisUtterance(words);
       speechSynthesis.speak(voice);
+    }
+    // AI part: animated sound wave + words appearing one by one
+    function playCaptions() {
+      let words = "Hello, your medicine is ready today. Take it after food.".split(" ");
+      let caption = document.getElementById("liveCaption");
+      let wave = document.getElementById("wave");
+      caption.innerText = "";
+      wave.className = "playing";
+      let i = 0;
+      let timer = setInterval(function() {
+        if (i < words.length) {
+          caption.innerText += words[i] + " ";
+          i++;
+        } else {
+          clearInterval(timer);
+          wave.className = "";
+        }
+      }, 450);
     }
   </script>
 </body>
