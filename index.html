@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>can you hear me?</title>
+  <style>
+    body {
+      font-family: Arial;
+      background-color: lightyellow;
+      margin: 40px;
+    }
+    h1 {
+      color: darkblue;
+    }
+    button {
+      font-size: 18px;
+      padding: 10px;
+      margin: 5px;
+    }
+    #caption {
+      font-size: 32px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <h1>Can You Hear Me?</h1>
+  <p>You are in a pharmacy.</p>
+  <p>The pharmacist is talking, but you cannot hear him.</p>
+  <p>What will you do?</p>
+  <button onclick="point()">Point with your hand</button>
+  <button onclick="typeWords()">Type on your phone</button>
+  <p id="result"></p>
+
+  <h2>Scene 2: Noise</h2>
+  <p>Move the noise slider. What happens to the sentence?</p>
+  <input type="range" id="noise" min="0" max="10" value="0" oninput="changeNoise()">
+  <p id="sentence">Your medicine is ready today.</p>
+
+  <h2>Scene 3: Captions</h2>
+  <p>Now turn captions on. The words appear as big text.</p>
+  <button onclick="captionsOn()">Turn captions on</button>
+  <p id="caption"></p>
+
+  <h2>Scene 4: Quick Question</h2>
+  <p>What helped you understand the pharmacist?</p>
+  <button onclick="answerRight()">Reading the words as text</button>
+  <button onclick="answerWrong()">Guessing from his face</button>
+  <p id="quizResult"></p>
+  <p>Technology can turn sound into words you can read. That is how captions help deaf people every day.</p>
+
+  <h2>Scene 5: Your Turn</h2>
+  <p>Some people cannot speak. They type, and the phone speaks for them. Try it:</p>
+  <input type="text" id="myWords" placeholder="Type something here">
+  <button onclick="speakWords()">Speak</button>
+
+  <script>
+    function point() {
+      document.getElementById("result").innerText =
+        "He tries to guess. It takes a long time.";
+    }
+    function typeWords() {
+      document.getElementById("result").innerText =
+        "He reads your words. He understands fast.";
+    }
+    function changeNoise() {
+      let noise = document.getElementById("noise").value;
+      let sentence = document.getElementById("sentence");
+
+      if (noise < 4) {
+        sentence.innerText = "Your medicine is ready today.";
+      } else if (noise < 8) {
+        sentence.innerText = "Your medicine is ... today.";
+      } else {
+        sentence.innerText = "Your ... is ... ...";
+      }
+    }
+    function captionsOn() {
+      document.getElementById("caption").innerText =
+        "Your medicine is ready today.";
+    }
+    function answerRight() {
+      document.getElementById("quizResult").innerText =
+        "Correct. Reading the words is clear and fast.";
+    }
+    function answerWrong() {
+      document.getElementById("quizResult").innerText =
+        "Not really. Guessing is slow and often wrong.";
+    }
+    function speakWords() {
+      let words = document.getElementById("myWords").value;
+      let voice = new SpeechSynthesisUtterance(words);
+      speechSynthesis.speak(voice);
+    }
+  </script>
+</body>
+</html>
