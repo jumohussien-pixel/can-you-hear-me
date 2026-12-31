@@ -145,8 +145,8 @@
       let i = 0;
       let timer = setInterval(function() {
         if (i < words.length) {
-          caption.innerText += words[i] + " ";
           i++;
+          caption.innerText = words.slice(0, i).join(" ");
         } else {
           clearInterval(timer);
           wave.className = "";
